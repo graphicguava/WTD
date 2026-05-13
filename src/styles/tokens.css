@@ -1,0 +1,97 @@
+/**
+ * WTD Design System — CSS variables
+ *
+ * Synced from Figma Variables via Dev Mode MCP (`get_variable_defs`), merged
+ * across document root (0:0) and pages: Color (0:1), Type (3:109), Shadow (4:14),
+ * Checkbox (5:3), Tabs (5:4). Spacing scale below is the authoritative file
+ * value set (MCP did not return spacing variables).
+ */
+
+:root {
+  /* ——— colour/* (primitives) ——— */
+  --color-white: #ffffff;
+  --color-grey-50: #f5f5f5;
+  --color-grey-100: #e5e5e5;
+  --color-grey-400: #888888;
+  --color-grey-900: #111111;
+  --color-green: #77a501;
+  --color-green-light: #e4efc7;
+  --color-red: #dd0909;
+  --color-red-light: #fdcece;
+
+  /* ——— Sky/* ——— */
+  --sky-white: #ffffff;
+  --sky-lighter: #f2f4f5;
+
+  /* ——— semantic colours (Figma variable names) ——— */
+  --accent: #77a501;
+  --text: #111111;
+  --border: #e5e5e5;
+  --text-muted: #888888;
+  --surface: #f5f5f5;
+  --surface-muted: #b3b3b3;
+
+  /* ——— spacing ——— */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ——— border radius ——— */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+  --border-radius-small: var(--radius-sm);
+
+  /* ——— typography families (from Figma font styles) ——— */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", monospace;
+
+  /* ——— Display ——— */
+  --type-display-size: 24px;
+  --type-display-weight: 700;
+  --type-display-line-height: 1;
+  --type-display-letter-spacing: -0.5px;
+
+  /* ——— Title ——— */
+  --type-title-size: 18px;
+  --type-title-weight: 600;
+  --type-title-line-height: 1;
+  --type-title-letter-spacing: 0;
+
+  /* ——— Body/MD ——— */
+  --type-body-md-size: 15px;
+  --type-body-md-weight: 400;
+  --type-body-md-line-height: 1;
+  --type-body-md-letter-spacing: 0;
+
+  /* ——— Body/SM ——— */
+  --type-body-sm-size: 12px;
+  --type-body-sm-weight: 400;
+  --type-body-sm-line-height: 1.3200000524520874;
+  --type-body-sm-letter-spacing: 0;
+
+  /* ——— Label/MD ——— */
+  --type-label-md-size: 13px;
+  --type-label-md-weight: 600;
+  --type-label-md-line-height: 1;
+  --type-label-md-letter-spacing: 2px;
+
+  /* ——— Label/SM ——— */
+  --type-label-sm-size: 11px;
+  --type-label-sm-weight: 500;
+  --type-label-sm-line-height: 1;
+  --type-label-sm-letter-spacing: 0;
+
+  /* ——— Mono ——— */
+  --type-mono-size: 13px;
+  --type-mono-weight: 400;
+  --type-mono-line-height: 1;
+  --type-mono-letter-spacing: 0;
+}
