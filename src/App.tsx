@@ -1,15 +1,51 @@
-import { Checkbox } from './components/atoms/Checkbox'
+import { useState, useCallback } from 'react'
+import { TopNav, type View } from '@/components/organisms/TopNav'
+import { TasksView } from '@/components/organisms/TasksView'
+import { ProblemsView } from '@/components/organisms/ProblemsView'
+import { useTasks } from '@/hooks/useTasks'
+import { useConversation } from '@/hooks/useConversation'
+import type { SuggestedTask } from '@/types'
 
 export default function App() {
+  const [view, setView] = useState<View>('tasks')
+
+  const { tasks, ready, addTask, toggleTask, deleteTask } = useTasks()
+  const { messages, loading, sendMessage, markTasksAdded } = useConversation()
+
+  const handleAddSuggestedTasks = useCallback(
+    (messageId: string, suggestedTasks: SuggestedTask[]) => {
+      suggestedTasks.forEach(t => addTask(t.label))
+      markTasksAdded(
+        messageId,
+        suggestedTasks.map(t => t.id),
+      )
+    },
+    [addTask, markTasksAdded],
+  )
+
   return (
-    <main className="flex min-h-screen flex-col gap-6 bg-white p-10">
-      <h1 className="font-sans text-title text-foreground">WTD Design System</h1>
-      <section className="flex flex-col gap-4" aria-label="Checkbox examples">
-        <Checkbox label="Unchecked" />
-        <Checkbox label="Checked" defaultChecked />
-        <Checkbox label="Disabled" disabled />
-        <Checkbox label="Disabled checked" disabled defaultChecked />
-      </section>
-    </main>
+    <div className="flex flex-col h-screen bg-background">
+      <TopNav view={view} onViewChange={setView} />
+
+      <main className="flex-1 flex flex-col min-h-0 overflow-hidden">
+        {view === 'tasks' ? (
+          ready && (
+            <TasksView
+              tasks={tasks}
+              onAdd={addTask}
+              onToggle={toggleTask}
+              onDelete={deleteTask}
+            />
+          )
+        ) : (
+          <ProblemsView
+            messages={messages}
+            loading={loading}
+            onSend={sendMessage}
+            onAddTasks={handleAddSuggestedTasks}
+          />
+        )}
+      </main>
+    </div>
   )
 }

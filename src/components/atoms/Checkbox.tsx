@@ -86,7 +86,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           <span
             className={clsx(
               'text-body-md text-foreground whitespace-nowrap',
-              'peer-disabled:text-muted',
+              'peer-disabled:text-muted-foreground',
             )}
           >
             {label}

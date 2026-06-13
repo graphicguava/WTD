@@ -1,0 +1,17 @@
+{
+  "name": "WTD — What To Do",
+  "id": "824519370264158237",
+  "api": "1.0.0",
+  "editorType": ["figma"],
+  "main": "dist-figma/main.js",
+  "ui": "dist-figma/ui.html",
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "https://wtd-zeta.vercel.app",
+      "https://fonts.googleapis.com",
+      "https://fonts.gstatic.com"
+    ],
+    "reasoning": "Sends chat messages to the WTD task-extraction API and loads the Inter font."
+  }
+}

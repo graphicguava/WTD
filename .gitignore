@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Environment variables — never commit secrets
+.env
+.env.*
+!.env.example
+# .env.figma holds no secrets — just the public API URL for the plugin build
+!.env.figma
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -25,3 +32,9 @@ dist-ssr
 
 *storybook.log
 storybook-static
+.vercel
+.env*.local
+dist-figma
+
+# Claude Code local state (settings, worktrees, launch config)
+.claude/
